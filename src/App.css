@@ -1,0 +1,336 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #000000,
+    #0f172a,
+    #164e63
+  );
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+  width: 100%;
+  height: 70px;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 40px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  backdrop-filter: blur(10px);
+}
+
+nav h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+nav div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+
+  width: 0%;
+  height: 2px;
+
+  background: #38bdf8;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   PAGE CONTAINER
+========================= */
+
+.container {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* =========================
+   SEARCH SECTION
+========================= */
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+input {
+  width: 350px;
+  max-width: 100%;
+
+  padding: 14px 18px;
+
+  border: 1px solid #334155;
+  border-radius: 12px;
+
+  background: #1e293b;
+  color: white;
+
+  font-size: 15px;
+
+  outline: none;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+}
+
+button {
+  padding: 14px 20px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #38bdf8;
+  color: #0f172a;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #0ea5e9;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   MOVIE GRID
+========================= */
+
+.movie-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 25px;
+}
+
+/* =========================
+   MOVIE CARD
+========================= */
+
+.movie-card {
+  background: #1e293b;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  transition: 0.35s ease;
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.25);
+
+  position: relative;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+
+  transition: 0.4s ease;
+}
+
+.movie-card:hover img {
+  transform: scale(1.04);
+}
+
+.movie-card-content {
+  padding: 18px;
+}
+
+.movie-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+
+  color: #f8fafc;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movie-card p {
+  font-size: 14px;
+  color: #94a3b8;
+  margin-bottom: 15px;
+}
+
+.movie-card button {
+  width: 100%;
+  margin: 0;
+}
+
+/* =========================
+   MOVIE DETAILS
+========================= */
+
+.movie-details {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+
+  background: #1e293b;
+
+  padding: 30px;
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.movie-details img {
+  width: 320px;
+  max-width: 100%;
+
+  border-radius: 16px;
+}
+
+.movie-info {
+  flex: 1;
+}
+
+.movie-info h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.movie-info p {
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 16px;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #f1f5f9;
+}
+
+.empty p {
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+/* =========================
+   LOADING TEXT
+========================= */
+
+.loading {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0 20px;
+  }
+
+  nav h1 {
+    font-size: 20px;
+  }
+
+  .movie-details {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .movie-info h1 {
+    font-size: 30px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+}
